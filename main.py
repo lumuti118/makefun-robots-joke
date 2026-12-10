@@ -13,13 +13,18 @@ MIN_LEN = 1
 MAX_LEN = 240
 
 
-def main():
-    if not MIN_LEN <= len(TEXT) <= MAX_LEN:
+def validate(text):
+    """Check the entry text against the competition gate (1-240 chars)."""
+    if not MIN_LEN <= len(text) <= MAX_LEN:
         raise ValueError(
-            f"entry text is {len(TEXT)} characters, outside gate {MIN_LEN}-{MAX_LEN}"
+            f"entry text is {len(text)} characters, outside gate {MIN_LEN}-{MAX_LEN}"
         )
-    if not TEXT.strip():
+    if not text.strip():
         raise ValueError("entry text must not be only whitespace")
+
+
+def main():
+    validate(TEXT)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
         f.write(TEXT)
